@@ -468,3 +468,6 @@ button.gift.idle { opacity: 0.92; }
 .share-row { display: flex; gap: 8px; align-items: center; }
 .share-url { flex: 1; font-size: 1.05rem; padding: 6px 10px; overflow-wrap: anywhere; }
 .share p { margin: 8px 0 0; }
+.rejoin-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; max-height: 50vh; overflow: auto; }
+.rejoin-list li { display: flex; align-items: center; gap: 10px; color: var(--ink); }
+.rejoin-list li span:nth-child(2) { flex: 1; font-weight: 700; }

@@ -487,7 +487,7 @@
             h(
               'td',
               { class: 'acts' },
-              h('button', { class: 'btn tiny ghost', title: 'Copy a link that logs this person back in (e.g. if they switch devices)', onclick: () => copy(`${location.origin}/?t=${p.token}`) }, '🔗 rejoin link'),
+              h('button', { class: 'btn tiny ghost', title: 'Copy a link that logs this person back in (e.g. if they switch devices)', onclick: () => copy(`${view.publicUrl || location.origin}/?t=${p.token}`) }, '🔗 rejoin link'),
               h('button', { class: 'btn tiny ghost danger-text', onclick: async () => (await confirmModal({ title: `Remove ${p.name}?`, body: 'Their gift is removed too.', ok: 'Remove', danger: true })) && host('kick', { playerId: p.id }) }, '✕'),
             ),
           ),
@@ -734,6 +734,22 @@
     );
   }
 
+  function showRejoinLinks() {
+    confirmModal({
+      title: '🔗 Rejoin links',
+      body: h(
+        'div',
+        {},
+        h('p', {}, 'If someone lost their spot (new device, or you restarted and the public link changed), send them their personal link.'),
+        h('ul', { class: 'rejoin-list' }, view.players.map((p) =>
+          h('li', {}, avatar(p.name), h('span', {}, p.name), h('button', { class: 'btn tiny primary', onclick: () => copy(`${view.publicUrl || location.origin}/?t=${p.token}`) }, 'Copy link')),
+        )),
+      ),
+      ok: 'Done',
+      cancel: 'Close',
+    });
+  }
+
   function hostDock() {
     const c = view.clock;
     const confirmThen = (opts, fn) => async () => (await confirmModal(opts)) && fn();
@@ -748,6 +764,7 @@
         ? h('button', { class: 'btn small', onclick: () => host('steals', { disabled: !c.stealsDisabledManually }) }, c.stealsDisabledManually ? '😈 Steals back on' : '⚡ Steals off')
         : null,
       h('button', { class: 'btn small', onclick: () => host('undo') }, '↩ Undo'),
+      h('button', { class: 'btn small', onclick: showRejoinLinks, title: 'Personal links that log each player back in' }, '🔗 Rejoin links'),
       h(
         'button',
         { class: 'btn small', onclick: confirmThen({ title: 'Out of time?', body: 'Everyone still waiting gets one of the remaining wrapped gifts at random, and the game ends.', ok: '⏩ Finish now', danger: true }, () => host('finish')) },

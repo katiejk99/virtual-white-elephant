@@ -69,8 +69,9 @@ test('wrapped gift contents and givers never reach clients', () => {
     assert.equal(v.me ? v.me.submission : undefined, undefined, 'own submission hidden once the game starts');
     for (const gift of v.gifts) assert.deepEqual(Object.keys(gift).sort(), ['id', 'label', 'opened', 'shape', 'tilt', 'wrap']);
   }
-  // Tokens are never exposed outside the host's lobby view.
-  assert.ok(!JSON.stringify(g.viewFor(s, { isHost: true, now: T0 })).includes(players[0].token));
+  // Tokens (login secrets) go to the host only, never to players.
+  assert.ok(JSON.stringify(g.viewFor(s, { isHost: true, now: T0 })).includes(players[0].token));
+  for (const p of players) assert.ok(!JSON.stringify(g.viewFor(s, { playerId: p.id, now: T0 })).includes(players[1].token));
 });
 
 test('opening reveals only that gift; the giver stays hidden until the end', () => {

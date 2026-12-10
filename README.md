@@ -29,8 +29,8 @@ Good to know:
 - The public link comes from Cloudflare's free "quick tunnel". There's no account to create, and it downloads automatically the first time.
 - Your laptop is the server, so **keep that terminal window open and the laptop awake** until the game ends.
 - The link changes every time you restart, so only send it out once it's running.
-- If the laptop restarts mid-game, run `npm run share` again and post the new link. The game picks up where it left off, and people rejoin automatically from the same browser.
-- If someone switches devices, use the 🔗 rejoin link next to their name in the host view.
+- If the laptop restarts mid-game, run `npm run share` again. The game picks up where it left off, but since the link changed, players won't be recognized automatically. Open **🔗 Rejoin links** in the host bar and send each person their personal link.
+- The same rejoin links help if someone switches devices or closes their browser.
 
 To try it out on your own first, run `npm start` and open `http://localhost:3000` (use a private window as a second player).
 

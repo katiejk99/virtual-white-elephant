@@ -520,7 +520,7 @@ function viewFor(s, { playerId = null, isHost = false, now = Date.now() } = {}) 
       id: p.id,
       name: p.name,
       submitted: Boolean(s.submissions[p.id]),
-      ...(isHost && s.phase === 'lobby' ? { token: p.token } : {}),
+      ...(isHost ? { token: p.token } : {}), // host-only: powers the rejoin links
     })),
     order: s.order,
     turnPointer: s.turnPointer,
