@@ -462,3 +462,9 @@ button.gift.idle { opacity: 0.92; }
   .who { min-width: 60px; }
   .dock { bottom: 8px; padding: 6px 8px; gap: 4px; }
 }
+
+.share { background: rgba(0, 0, 0, 0.25); border-radius: 12px; padding: 12px 14px; margin: 4px 0 12px; }
+.share-label { font-weight: 800; margin-bottom: 6px; }
+.share-row { display: flex; gap: 8px; align-items: center; }
+.share-url { flex: 1; font-size: 1.05rem; padding: 6px 10px; overflow-wrap: anywhere; }
+.share p { margin: 8px 0 0; }

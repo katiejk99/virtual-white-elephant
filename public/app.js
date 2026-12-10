@@ -251,7 +251,7 @@
       meBlock,
     );
     region('tree', JSON.stringify([view.players, view.me && view.me.id]), treeBlock);
-    region('host-lobby', JSON.stringify([view.isHost, s, view.players]), hostLobbyBlock);
+    region('host-lobby', JSON.stringify([view.isHost, s, view.players, view.publicUrl]), hostLobbyBlock);
   }
 
   function heroBlock() {
@@ -419,6 +419,20 @@
     ];
   }
 
+  function shareBlock() {
+    const url = view.publicUrl || location.origin;
+    const isLocal = !view.publicUrl && /localhost|127\.0\.0\.1/.test(location.host);
+    return h(
+      'div',
+      { class: 'share' },
+      h('div', { class: 'share-label' }, '📣 Send everyone this link'),
+      h('div', { class: 'share-row' }, h('code', { class: 'share-url' }, url), h('button', { class: 'btn small primary', onclick: () => copy(url) }, 'Copy')),
+      isLocal
+        ? h('p', { class: 'warn-text' }, '⚠️ This is a localhost link, so only this computer can open it. Restart with “npm run share” to get a public link.')
+        : h('p', { class: 'muted' }, 'Screen-sharing? You can also click gifts on behalf of whoever’s turn it is.'),
+    );
+  }
+
   function hostLobbyBlock() {
     if (!view.isHost) return null;
     const s = view.settings;
@@ -460,7 +474,7 @@
       'section',
       { class: 'panel host' },
       h('h2', {}, '🎩 Host controls'),
-      h('p', { class: 'muted' }, 'Share ', h('code', {}, location.origin), ' with players (or the LAN / tunnel address printed in your terminal). Screen-sharing? You can click gifts on behalf of whoever’s turn it is.'),
+      shareBlock(),
       h(
         'table',
         { class: 'host-roster' },

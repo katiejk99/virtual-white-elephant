@@ -2,28 +2,37 @@
 
 A localhost white elephant gift exchange for about 10 people. Everyone adds an Amazon gift (≤ $20), and every gift stays an anonymous wrapped box until someone unwraps it. The game is time-boxed to fit inside an hour.
 
-No dependencies: you only need Node.js 18 or newer.
+No dependencies: you only need [Node.js](https://nodejs.org) 18 or newer.
+
+## Party night (everyone on their own device)
+
+Right before the call, on your laptop:
 
 ```bash
-npm start
+npm run share
 ```
 
-The terminal prints three things:
+After about 10–20 seconds it prints:
 
-- **Player link**: `http://localhost:3000`, plus a same-Wi-Fi address.
-- **Host link**: `http://localhost:3000/host?key=…`. Keep it to yourself. The key is saved in `data/host-key.txt`.
+- **📣 A public link** (`https://something-random.trycloudflare.com`) to paste in the call chat. It also appears in your host view with a Copy button.
+- **🎩 Your host link** (`http://localhost:3000/host?key=…`). Open this one yourself and keep it private. It can start, pause, undo and reset the game.
 
-## Running the party
+Then:
 
-1. **Before the call:** start the server and send players the link. Each person joins with their name and adds an Amazon link, a short gift name and the price. Optionally they can add an image link; if they don't, the server tries to fetch the product photo itself.
-2. **Host:** open the host link. You'll see who has added a gift (never *what* the gift is). Use the 🔗 rejoin link if someone switches devices. **Start** becomes available once everyone has added one.
-3. **Play:** the turn order is random. On your turn you either open a wrapped gift or steal an opened one. Everyone sees the unwrap and steal animations live.
-4. **End:** player #1 gets a final swap. Then everyone sees what they're taking home and who brought it.
+1. Everyone opens the public link, enters their name and adds their gift: an Amazon link, a short gift name and the price (≤ $20). Allow about 5 minutes for this.
+2. Your host view shows who has added a gift (never *what* the gift is). **Start** becomes available once everyone has added one.
+3. Play: the turn order is random. On your turn you either open a wrapped gift or steal an opened one. Everyone sees the unwrap and steal animations live.
+4. End: player #1 gets a final swap, then everyone sees what they're taking home and who brought it.
 
-**Players outside your Wi-Fi:** `localhost` only reaches your own machine, so either:
+Good to know:
 
-- screen-share the host view and click on everyone's behalf (the host can play any turn), or
-- expose the server with a tunnel, for example `npx localtunnel --port 3000` or `cloudflared tunnel --url http://localhost:3000`, and share that URL.
+- The public link comes from Cloudflare's free "quick tunnel". There's no account to create, and it downloads automatically the first time.
+- Your laptop is the server, so **keep that terminal window open and the laptop awake** until the game ends.
+- The link changes every time you restart, so only send it out once it's running.
+- If the laptop restarts mid-game, run `npm run share` again and post the new link. The game picks up where it left off, and people rejoin automatically from the same browser.
+- If someone switches devices, use the 🔗 rejoin link next to their name in the host view.
+
+To try it out on your own first, run `npm start` and open `http://localhost:3000` (use a private window as a second player).
 
 ## Anonymity
 

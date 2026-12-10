@@ -42,6 +42,7 @@ let state = loadState();
 const HOST_KEY = loadHostKey();
 let undoStack = []; // JSON snapshots taken before each game move
 let saveTimer = null;
+let publicUrl = process.env.PUBLIC_URL || ''; // set by share.js once the tunnel is up
 
 function save() {
   clearTimeout(saveTimer);
@@ -59,6 +60,7 @@ const clients = new Set(); // { res, playerId, isHost }
 
 function send(client) {
   const view = game.viewFor(state, { playerId: client.playerId, isHost: client.isHost, now: Date.now() });
+  view.publicUrl = publicUrl;
   client.res.write(`data: ${JSON.stringify(view)}\n\n`);
 }
 
@@ -187,7 +189,13 @@ async function handleApi(req, res, url) {
   if (route === 'GET /api/events') {
     const p = playerByToken(url.searchParams.get('token'));
     const client = { res, playerId: p ? p.id : null, isHost: isHostKey(url.searchParams.get('key')) };
-    res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', Connection: 'keep-alive' });
+    // no-transform + X-Accel-Buffering stop proxies/tunnels from buffering or compressing the stream
+    res.writeHead(200, {
+      'Content-Type': 'text/event-stream',
+      'Cache-Control': 'no-store, no-transform',
+      'X-Accel-Buffering': 'no',
+      Connection: 'keep-alive',
+    });
     res.write('retry: 2000\n\n');
     clients.add(client);
     send(client);
@@ -311,7 +319,10 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, '0.0.0.0', () => {
+const ready = new Promise((resolve) => server.listen(PORT, '0.0.0.0', resolve));
+
+ready.then(() => {
+  if (process.env.QUIET_BANNER) return;
   const lan = Object.values(os.networkInterfaces())
     .flat()
     .filter((i) => i && i.family === 'IPv4' && !i.internal)
@@ -322,3 +333,13 @@ server.listen(PORT, '0.0.0.0', () => {
   console.log(`  Host (you):  http://localhost:${PORT}/host?key=${HOST_KEY}`);
   console.log('\n  Keep the host link private — it can start, pause, undo and reset the game.\n');
 });
+
+module.exports = {
+  PORT,
+  HOST_KEY,
+  ready,
+  setPublicUrl(url) {
+    publicUrl = url;
+    broadcast();
+  },
+};
