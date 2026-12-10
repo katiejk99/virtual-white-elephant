@@ -1,0 +1,14 @@
+{
+  "name": "virtual-white-elephant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A localhost virtual white elephant gift exchange with anonymous Amazon gifts, steals and a time-boxed game clock.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
